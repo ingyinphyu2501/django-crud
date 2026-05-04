@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+    <style>
+        table, th, td {
+          border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h3>Product List</h3>
+        <table style="width: 100%">
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+
+            {% if products %}
+                {% for product in products %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category }}</td>
+                        <td>{{ product.price }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>{{ product.description }}</td>
+                        <td>
+                            <a href="/update/{{product.id}}">Edit</a> |
+                            <a href="/delete/confirm/{{product.id}}">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <th colspan="6">There is no product yet.</th>
+                </tr>
+            {% endif %}
+
+        </table>
+        <br>
+        <button onclick="location.href='{% url 'new' %}'">Add New Product</button>
+    </div>
+</body>
+</html>

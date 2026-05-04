@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine List</title>
+    <style>
+        table, th, td{
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h3>Medicine List</h3>
+        <table style="width: 100%">
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Expiry Date</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+
+            {% if medicines %}
+                {% for medicine in medicines %}
+                    <tr>
+                        <td>{{ medicine.name }}</td>
+                        <td>{{ medicine.category }}</td>
+                        <td>{{ medicine.price }}</td>
+                        <td>{{ medicine.quantity }}</td>
+                        <td>{{ medicine.expiry_date }}</td>
+                        <td>{{ medicine.description }}</td>
+                        <td>
+                            <a href="/medicine/update/{{medicine.id}}/">Edit</a> |
+                            <a href="/medicine/delete/confirm/{{medicine.id}}/">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <th colspan="7">There is no data yet.</th>
+                </tr>
+            {% endif %}
+        </table>
+
+        <br>
+        <button onclick="location.href='{% url 'medicine_new' %}'">Add New Medicine</button>
+    </div>
+</body>
+</html>
